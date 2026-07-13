@@ -20,15 +20,14 @@ PARSER *CreateParser(void){
 // FILE TYPE
 //
 void FileType(PARSER *PA, FILE *IN){
-  rewind(IN);
   PA->sym = fgetc(IN);
     switch(PA->sym){
     case '>': PA->type = 1; break;
     case '@': PA->type = 2; break;
     default : PA->type = 0;
     }
-  rewind(IN);
-  } 
+  ungetc(PA->sym, IN);
+} 
 
 // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 // FILTER BASES 6 POLITICS
